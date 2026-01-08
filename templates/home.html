@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-color: rgb(49, 49, 49);
+        color: white;
+      }
+      /* Basic Card Style */
+      .card {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin: 10px;
+        border-radius: 8px;
+        width: 200px;
+        display: inline-block; /* Makes them sit side-by-side */
+        background-color: white;
+        position: relative; /* Needed for the SALE badge positioning */
+      }
+
+      /* 1. The "Sold Out" State 
+       This works when you render <div class="card sold-out"> */
+      .sold-out {
+        opacity: 0.5; /* Makes it look faded/grayed out */
+        background-color: #eee;
+        pointer-events: none; /* Prevents clicking (optional but good UX) */
+      }
+
+      /* 2. The "Sale" Badge */
+      .badge {
+        background-color: red;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        position: absolute;
+        top: -10px;
+        right: -10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tutorial">
+      <!-- variables -->
+      <h1>{{name}}</h1>
+
+      <!-- If statements -->
+      <p>{% if truth %} This is true {% else %} This is false {% endif %}</p>
+
+      <!-- for loop -->
+      <p>{% for i in items %} {{i}} {% endfor %}</p>
+    </div>
+
+    <div class="tasks">
+      <!-- Exam Results Dashboard -->
+      <table>
+        <thead>
+          <th>Name</th>
+          <th>Score</th>
+          <th>Status</th>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{student.name}}</td>
+            <td>{{student.score}}</td>
+            {% if student.score >= 50 %}
+            <td style="color: green">PASS</td>
+            {% elif student.score < 50 %}
+            <td style="color: red">FAIL</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- Convo bw user and AI -->
+      <div class="chat-window" style="width: 300px">
+        {% for msg in messages %} {% if msg.role == "user" %}
+        <p style="text-align: right">{{msg.text}}</p>
+        {% elif msg.role == "ai" %}
+        <p style="text-align: left">{{msg.text}}</p>
+        {% else %}
+        <p style="text-align: center; color: red">{{msg.text}}</p>
+        {% endif %} {% endfor %}
+      </div>
+
+      <!-- Daily planner -->
+      <div class="calendar">
+        {% for day in week_plan %}
+        <h3>{{day.day}}</h3>
+        <ul>
+          {% for task in day.tasks %}
+          <li>
+            {% if task.priority == "high" %}
+            <b>{{task.title}}</b>
+            {% else %} {{task.title}} {% endif %}
+          </li>
+          {% else %}
+          <li>No tasks for today</li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+
+      <!-- Product card -->
+      <div class="products">
+        {% for product in inventory %}
+        <div
+          class="{% if product.stock == 0 %} card sold-out {% else %} card {% endif %}"
+        >
+          <h3>{{product.name}}</h3>
+          <span>{{product.price}}</span>
+          {% if product.on_sale %} <span>SALE!</span> {% endif %}
+        </div>
+
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
